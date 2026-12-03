@@ -45,7 +45,7 @@ export default function LoginPage() {
       localStorage.setItem("cinryvan_user", JSON.stringify(data.user));
 
       window.setTimeout(() => {
-        window.location.assign("/");
+        window.location.assign("/discover");
       }, 900);
     } catch (loginError) {
       console.error("LOGIN FAILED:", loginError);

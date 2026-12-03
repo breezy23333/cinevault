@@ -23,6 +23,10 @@ export async function proxy(req: NextRequest) {
     path === route || path.startsWith(`${route}/`);
 
   const isRead = req.method === "GET" || req.method === "HEAD";
+    // Serve the public landing page without a verification or session lookup.
+  if (path === "/" && isRead) {
+    return NextResponse.next();
+  }
 
   // Only these exact background-job routes can bypass Turnstile.
   // They must supply the correct secret, even during development.

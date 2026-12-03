@@ -27,7 +27,7 @@ export default async function SubscribePage({
     environment === "sandbox" || environment === "live";
 
   if (checkoutEnabled && (await hasPaidMembership(user.id))) {
-    redirect("/");
+    redirect("/discover");
   }
 
   const params = await searchParams;

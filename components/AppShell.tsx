@@ -10,12 +10,10 @@ export default function AppShell({
 }: {
   children: ReactNode;
 }) {
+  
   const pathname = usePathname();
 
-  const isAuthPage =
-    pathname === "/login" || pathname === "/signup";
-
-  if (isAuthPage) {
+    if (pathname === "/" || pathname === "/login" || pathname === "/signup") {
     return <>{children}</>;
   }
 

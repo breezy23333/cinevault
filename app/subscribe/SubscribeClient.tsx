@@ -78,7 +78,7 @@ async function startCheckout() {
     }
 
     if (data.membershipActive === true) {
-      window.location.assign("/");
+      window.location.assign("/discover");
       return;
     }
 
